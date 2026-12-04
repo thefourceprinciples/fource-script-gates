@@ -63,7 +63,7 @@
   <header>
     <div class="badge">FOURCE / UFAP // GPL-3.0 // SHA-256 PROVENANCE</div>
     <h1>FOURCE SCRIPT-GATES WORKBENCH</h1>
-    <p class="subtitle">Lawful Arrangement, Six-Gate Auditor (C = O × E × H × X), Fource Pentacle &amp; Stratified Language Map</p>
+    <p class="subtitle">Lawful Arrangement, Six-Gate Auditor (C = O × E × H × X), Fource Pentacle &amp; Stratified Canon Map</p>
   </header>
 
   <nav class="tabs" role="tablist">
@@ -71,9 +71,9 @@
     <button data-tab="pentacle">2. Fource Pentacle &amp; 10-Step Protocol</button>
     <button data-tab="languages">3. Ancient Language Map (Law 5)</button>
     <button data-tab="bridge">4. Lumen / Astrolabe Export</button>
+    <button data-tab="canon">5. Canon &amp; Tradition Comparator</button>
   </nav>
   <main>
-    <!-- TAB 1: SIX-GATE AUDITOR & C = O x E x H x X -->
     <section id="tab-auditor" class="view active">
       <div class="grid-2">
         <div class="card">
@@ -95,19 +95,14 @@
           <h2>COHERENCE EQUATION: C = O × E × H × X</h2>
           <label>O — Origin Integrity (<span id="val-O">0.85</span>)</label>
           <div class="slider-row"><input type="range" id="score-O" min="0" max="1" step="0.05" value="0.85"><span class="val-pill" id="pill-O">0.85</span></div>
-
           <label>E — Environmental Fit (<span id="val-E">0.80</span>)</label>
           <div class="slider-row"><input type="range" id="score-E" min="0" max="1" step="0.05" value="0.80"><span class="val-pill" id="pill-E">0.80</span></div>
-
           <label>H — Historical Continuity Without Invented Memory (<span id="val-H">0.90</span>)</label>
           <div class="slider-row"><input type="range" id="score-H" min="0" max="1" step="0.05" value="0.90"><span class="val-pill" id="pill-H">0.90</span></div>
-
           <label>X — Crossing Performance (<span id="val-X">0.85</span>)</label>
           <div class="slider-row"><input type="range" id="score-X" min="0" max="1" step="0.05" value="0.85"><span class="val-pill" id="pill-X">0.85</span></div>
-
           <label>Q — Overclaim / Quarantine Burden (<span id="val-Q">0.10</span>)</label>
           <div class="slider-row"><input type="range" id="score-Q" min="0" max="1" step="0.05" value="0.10"><span class="val-pill" id="pill-Q">0.10</span></div>
-
           <div id="coherence-output" class="metric-box"></div>
 
           <h2 style="margin-top:1.1rem;">FOURFOLD WITNESS CHECK</h2>
@@ -123,7 +118,6 @@
       </div>
     </section>
 
-    <!-- TAB 2: FOURCE PENTACLE & 10-STEP PROTOCOL -->
     <section id="tab-pentacle" class="view">
       <div class="grid-2">
         <div class="card">
@@ -162,7 +156,6 @@
         </div>
       </div>
     </section>
-    <!-- TAB 3: ANCIENT LANGUAGE MAP (LAW 5) -->
     <section id="tab-languages" class="view">
       <div class="card">
         <h2>ANCIENT LANGUAGE MAP // LAW 5 STRATIFIED EXPLORER</h2>
@@ -188,7 +181,6 @@
       </div>
     </section>
 
-    <!-- TAB 4: LUMEN & ORACLE ASTROLABE EXPORTERS -->
     <section id="tab-bridge" class="view">
       <div class="grid-2">
         <div class="card">
@@ -205,13 +197,37 @@
 
         <div class="card">
           <h2>EMIT ORACLE ASTROLABE v2 RING PACK</h2>
-          <p class="subtitle">Generates a ready-to-import <code>.pack.json</code> file for <strong>Oracle Astrolabe v2 → Import Pack (.json)</strong>.</p>
+          <p class="subtitle">Generates native <code>pack_name</code> + <code>entries</code> packs or opens them directly inside <strong>Oracle Astrolabe v2</strong>.</p>
           <div class="btn-row">
-            <button class="action" id="btn-pack-pentacle">Generate Fource Pentacle Pack (5)</button>
-            <button class="action" id="btn-pack-lang">Generate Filtered Language Ring Pack</button>
+            <button class="action" id="btn-pack-pentacle">Build Fource Pentacle Pack</button>
+            <button class="action" id="btn-pack-lang">Build Filtered Language Pack</button>
             <button class="action" id="btn-dl-pack">Download .pack.json</button>
+            <button class="action" id="btn-launch-pentacle">Open Pentacle in Astrolabe ↗</button>
+            <button class="action" id="btn-launch-seven">Open 7 Gates in Astrolabe ↗</button>
           </div>
           <pre id="pack-json-out" class="output" style="margin-top:0.75rem;"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-canon" class="view">
+      <div class="card">
+        <h2>STRATIFIED SCRIPTURE, HERMETIC &amp; CANON COMPARATOR</h2>
+        <p class="subtitle">Translate without annexing: compare Hermopolitan, Heliopolitan, Canonical, Ge'ez Enochic, Coptic, and Early Modern strata side by side.</p>
+        <div class="grid-2">
+          <div>
+            <label for="canon-left">Left Lens (Stratum A)</label>
+            <select id="canon-left"></select>
+            <div id="canon-left-card" class="metric-box"></div>
+          </div>
+          <div>
+            <label for="canon-right">Right Lens (Stratum B)</label>
+            <select id="canon-right"></select>
+            <div id="canon-right-card" class="metric-box"></div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="action" id="btn-pack-canon">Build 6-Strata Astrolabe Ring Pack</button>
         </div>
       </div>
     </section>
@@ -220,7 +236,6 @@
   <footer>
     <strong>Epistemic Boundary:</strong> "The gate opens the pattern, not the throne." Syntax, ritual grammar, and symbolic diagrams operate as bounded arrangement mirrors—never supernatural proof or unverified identity-continuity.
   </footer>
-
   <script type="module">
     import {
       SIX_GATES,
@@ -228,7 +243,7 @@
       auditSyntaxGates,
       computeCoherence,
       emitLumenDeltaFragment,
-      emitAstrolabeRingPack
+      sha256Hex
     } from "./script-gates-core.js";
 
     document.querySelectorAll("nav.tabs button").forEach((btn) => {
@@ -250,12 +265,7 @@
       auditSummary.innerHTML = `<strong>CLASS:</strong> ${res.syntaxClass} (${res.passedCount}/6 Gates)<br>` +
         `<strong>BOUNDARY-FIRST:</strong> ${res.isBoundaryFirst ? "YES" : "NO"}` +
         (res.warnings.length ? `<br><span style="color:var(--danger)"><strong>WARNINGS:</strong> ${res.warnings.join(" | ")}</span>` : "");
-
-      gatePills.innerHTML = SIX_GATES.map((g) => {
-        const ok = res.gatesPresent[g.id];
-        return `<span class="gate-pill ${ok ? "pass" : "miss"}">${ok ? "✓" : "✕"} ${g.label}</span>`;
-      }).join("");
-
+      gatePills.innerHTML = SIX_GATES.map((g) => `<span class="gate-pill ${res.gatesPresent[g.id] ? "pass" : "miss"}">${res.gatesPresent[g.id] ? "✓" : "✕"} ${g.label}</span>`).join("");
       rewriteOutput.textContent = res.suggestedRewrite;
     }
 
@@ -264,6 +274,7 @@
       promptInput.value = auditSyntaxGates(promptInput.value).suggestedRewrite;
       runAudit();
     });
+
     const axes = ["O", "E", "H", "X", "Q"];
     function getScores() {
       const obj = {};
@@ -291,39 +302,18 @@
     const pentacleDetail = document.getElementById("pentacle-detail");
     function selectPentaclePoint(idx) {
       const item = FOURCE_PENTACLE[idx] || FOURCE_PENTACLE[2];
-      pentacleDetail.innerHTML =
-        `<strong>${item.hebrew} — ${item.name} (${item.point})</strong><br>` +
-        `<strong>OPERATION:</strong> ${item.operation}<br>` +
-        `<strong>FUNCTION:</strong> ${item.meaning}`;
+      pentacleDetail.innerHTML = `<strong>${item.hebrew} — ${item.name} (${item.point})</strong><br><strong>OPERATION:</strong> ${item.operation}<br><strong>FUNCTION:</strong> ${item.meaning}`;
     }
-    document.querySelectorAll(".pt-node").forEach((node) => {
-      node.addEventListener("click", () => selectPentaclePoint(Number(node.dataset.idx)));
-    });
+    document.querySelectorAll(".pt-node").forEach((node) => node.addEventListener("click", () => selectPentaclePoint(Number(node.dataset.idx))));
     selectPentaclePoint(2);
 
     const sgOut = document.getElementById("sg-protocol-out");
     document.getElementById("btn-seal-gate").addEventListener("click", () => {
-      const w = document.getElementById("sg-word").value.trim();
-      const con = document.getElementById("sg-connotation").value.trim();
-      const can = document.getElementById("sg-cannotation").value.trim();
-      const gov = document.getElementById("sg-governor").value.trim();
-      sgOut.textContent =
-        `[SCRIPT-GATE SEALED]\n` +
-        `1-2. ACTIVE SYMBOL: ${w}\n` +
-        `3.   CONNOTATION (Shadow-Field): ${con}\n` +
-        `4.   CANNOTATION (Unspoken Remainder): ${can}\n` +
-        `5-7. SCRIPT REGISTER: Bounded Analytical / Reflective Mirror\n` +
-        `8-9. GOVERNOR & BOUNDARY: ${gov}\n` +
-        `STATUS: OPEN UNDER CONSTRAINT — Remember Step 10 (Close & Return).`;
+      sgOut.textContent = `[SCRIPT-GATE SEALED]\n1-2. ACTIVE SYMBOL: ${document.getElementById("sg-word").value.trim()}\n3.   CONNOTATION: ${document.getElementById("sg-connotation").value.trim()}\n4.   CANNOTATION: ${document.getElementById("sg-cannotation").value.trim()}\n8-9. GOVERNOR: ${document.getElementById("sg-governor").value.trim()}\nSTATUS: OPEN UNDER CONSTRAINT — Remember Step 10 (Close & Return).`;
     });
-
     document.getElementById("btn-close-gate").addEventListener("click", () => {
-      sgOut.textContent =
-        `[GATE 7 / STEP 10 — RETURN & CLOSURE]\n` +
-        `The gate is closed. The sign returns to the page. The breath returns to the body.\n` +
-        `Nothing is owned. Nothing is forced. The work returns to the day.`;
+      sgOut.textContent = `[GATE 7 / STEP 10 — RETURN & CLOSURE]\nThe gate is closed. The sign returns to the page. The breath returns to the body.\nNothing is owned. Nothing is forced. The work returns to the day.`;
     });
-
     let languageData = null;
     const branchFilter = document.getElementById("branch-filter");
     const layerFilter = document.getElementById("layer-filter");
@@ -331,29 +321,17 @@
 
     function renderLanguages() {
       if (!languageData) return;
-      const bVal = branchFilter.value;
-      const lVal = layerFilter.value;
-      const html = [];
-
+      const bVal = branchFilter.value, lVal = layerFilter.value, html = [];
       for (const branch of languageData.branches) {
         if (bVal !== "all" && branch.branchId !== bVal) continue;
         const matching = branch.gates.filter((g) => lVal === "all" || g.historicalLayer === lVal);
         if (!matching.length) continue;
-
         html.push(`<h3 style="color:var(--gold);font-size:0.95rem;margin-top:1rem;">${branch.branchName}</h3>`);
         for (const g of matching) {
-          html.push(
-            `<div class="lang-card">` +
-              `<div><strong>${g.name}</strong> — <em>${g.gateRole}</em> <span class="layer-tag">${g.historicalLayer}</span></div>` +
-              `<div style="font-size:0.8rem;color:var(--muted);">${g.region} · ${g.earliestAttestation} · ${g.status}</div>` +
-              `<div style="font-family:var(--mono);font-size:0.78rem;margin:0.25rem 0;color:var(--amber);">${g.formula}</div>` +
-              `<div style="font-size:0.84rem;">${g.function}</div>` +
-              `<div style="font-size:0.78rem;color:var(--warn);margin-top:0.2rem;">⚠ ${g.quarantine}</div>` +
-            `</div>`
-          );
+          html.push(`<div class="lang-card"><div><strong>${g.name}</strong> — <em>${g.gateRole}</em> <span class="layer-tag">${g.historicalLayer}</span></div><div style="font-size:0.8rem;color:var(--muted);">${g.region} · ${g.earliestAttestation} · ${g.status}</div><div style="font-family:var(--mono);font-size:0.78rem;margin:0.25rem 0;color:var(--amber);">${g.formula}</div><div style="font-size:0.84rem;">${g.function}</div><div style="font-size:0.78rem;color:var(--warn);margin-top:0.2rem;">⚠ ${g.quarantine}</div></div>`);
         }
       }
-      languageList.innerHTML = html.join("") || `<p class="subtitle">No gates match the selected filter combination.</p>`;
+      languageList.innerHTML = html.join("") || `<p class="subtitle">No gates match the selected filter.</p>`;
     }
 
     async function loadLanguages() {
@@ -361,34 +339,29 @@
         const resp = await fetch("./data/ancient-gates.json");
         if (!resp.ok) throw new Error("HTTP " + resp.status);
         languageData = await resp.json();
-        languageData.branches.forEach((b) => {
-          const opt = document.createElement("option");
-          opt.value = b.branchId;
-          opt.textContent = b.branchName;
-          branchFilter.appendChild(opt);
-        });
+        languageData.branches.forEach((b) => branchFilter.add(new Option(b.branchName, b.branchId)));
         renderLanguages();
       } catch (err) {
-        languageList.innerHTML = `<p style="color:var(--warn);font-size:0.84rem;">Serve via GitHub Pages or local HTTP server to load <code>./data/ancient-gates.json</code> (${err.message}).</p>`;
+        languageList.innerHTML = `<p style="color:var(--warn);font-size:0.84rem;">Serve via GitHub Pages to load <code>./data/ancient-gates.json</code> (${err.message}).</p>`;
       }
     }
-
     branchFilter.addEventListener("change", renderLanguages);
     layerFilter.addEventListener("change", renderLanguages);
     loadLanguages();
 
-    let latestLumenJson = "";
-    let latestPackJson = "";
-
+    let latestLumenJson = "", latestPackJson = "";
     function downloadJson(filename, content) {
       if (!content) return;
-      const blob = new Blob([content], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
+      a.href = URL.createObjectURL(new Blob([content], { type: "application/json" }));
       a.download = filename;
       a.click();
-      URL.revokeObjectURL(url);
+    }
+
+    async function buildAstrolabeCompatiblePack(packName, category, entries) {
+      const base = { pack_name: packName, category, epistemic_note: "TIER S · HYPOTHESIS A (Mirror & Lantern, Not Source)", entries };
+      const sha256 = await sha256Hex(base);
+      return { ...base, provenance: { algorithm: "SHA-256", sha256 } };
     }
 
     document.getElementById("btn-emit-lumen").addEventListener("click", async () => {
@@ -406,18 +379,20 @@
       latestLumenJson = JSON.stringify(delta, null, 2);
       document.getElementById("lumen-json-out").textContent = latestLumenJson;
     });
-
-    document.getElementById("btn-dl-lumen").addEventListener("click", () => {
-      downloadJson("lumen-script-gate-delta.json", latestLumenJson);
-    });
+    document.getElementById("btn-dl-lumen").addEventListener("click", () => downloadJson("lumen-script-gate-delta.json", latestLumenJson));
 
     document.getElementById("btn-pack-pentacle").addEventListener("click", async () => {
-      const pack = await emitAstrolabeRingPack({
-        packId: "fource-pentacle-5",
-        title: "Fource Pentacle (Peh–Vav–Resh–Samekh–He)",
-        tradition: "Fource / Hermetic Script-Gate Grammar",
-        gates: FOURCE_PENTACLE
-      });
+      const pack = await buildAstrolabeCompatiblePack(
+        "Fource Pentacle (Peh–Vav–Resh–Samekh–He)",
+        "Fource / Hermetic Script-Gate Grammar",
+        FOURCE_PENTACLE.map((p) => ({
+          term: `${p.hebrew} · ${p.name} (${p.operation})`,
+          source: `Fource Pentacle · ${p.point}`,
+          teaching: p.meaning,
+          practice_prompt: `Apply ${p.operation} (${p.name}): how does this constrain your current focus without overclaiming?`,
+          tmr_cue: `Name → Bridge → Govern → Contain → Close (${p.operation}).`
+        }))
+      );
       latestPackJson = JSON.stringify(pack, null, 2);
       document.getElementById("pack-json-out").textContent = latestPackJson;
     });
@@ -425,28 +400,70 @@
     document.getElementById("btn-pack-lang").addEventListener("click", async () => {
       if (!languageData) return;
       const lVal = layerFilter.value;
-      const gates = languageData.branches
-        .flatMap((b) => b.gates)
-        .filter((g) => lVal === "all" || g.historicalLayer === lVal)
-        .map((g, i) => ({
-          glyph: String(i + 1),
-          name: g.name,
-          operation: g.gateRole,
-          prompt: g.formula,
-          boundary: g.quarantine
-        }));
-      const pack = await emitAstrolabeRingPack({
-        packId: "ancient-language-gates-" + lVal,
-        title: `Ancient Language Gates (${lVal})`,
-        tradition: "Ancient Language Map — Law 5 Stratified",
-        gates
-      });
+      const entries = languageData.branches.flatMap((b) => b.gates).filter((g) => lVal === "all" || g.historicalLayer === lVal).map((g) => ({
+        term: `${g.name} — ${g.gateRole}`,
+        source: `${g.region} · ${g.earliestAttestation} [${g.historicalLayer}]`,
+        teaching: `${g.formula}. ${g.function}`,
+        practice_prompt: `Hold this gate in its own historical layer: what boundary does "${g.gateRole}" enforce?`,
+        tmr_cue: g.quarantine
+      }));
+      const pack = await buildAstrolabeCompatiblePack(`Ancient Language Gates (${lVal})`, "Ancient Language Map · Law 5 Stratified", entries);
       latestPackJson = JSON.stringify(pack, null, 2);
       document.getElementById("pack-json-out").textContent = latestPackJson;
     });
 
-    document.getElementById("btn-dl-pack").addEventListener("click", () => {
-      downloadJson("script-gate-ring.pack.json", latestPackJson);
+    document.getElementById("btn-dl-pack").addEventListener("click", () => downloadJson("script-gate-ring.pack.json", latestPackJson));
+
+    const ASTROLABE_BASE = "https://github.io";
+    const PAGES_BASE = "https://github.io";
+    document.getElementById("btn-launch-pentacle").addEventListener("click", () => window.open(`${ASTROLABE_BASE}?packUrl=${encodeURIComponent(PAGES_BASE + "packs/fource-pentacle.pack.json")}`, "_blank", "noopener"));
+    document.getElementById("btn-launch-seven").addEventListener("click", () => window.open(`${ASTROLABE_BASE}?packUrl=${encodeURIComponent(PAGES_BASE + "packs/seven-liturgical-gates.pack.json")}`, "_blank", "noopener"));
+
+    let canonData = null;
+    const canonLeft = document.getElementById("canon-left"), canonRight = document.getElementById("canon-right");
+    function renderStratumCard(s, id) {
+      if (!s) return;
+      document.getElementById(id).innerHTML = `<div><strong>${s.tradition}</strong> <span class="layer-tag">${s.historicalLayer}</span></div><div style="color:var(--muted);margin:0.25rem 0;"><strong>ERA:</strong> ${s.era}</div><div style="margin:0.35rem 0;"><strong>CORE TEXTS:</strong> ${s.coreTexts}</div><div style="margin:0.35rem 0;color:var(--amber);"><strong>CREATION / LOGOS MOTIF:</strong> ${s.creationOrLogosMotif}</div><div style="margin:0.35rem 0;"><strong>CANONICAL BOUNDARY:</strong> ${s.canonicalBoundary}</div><div style="margin-top:0.35rem;color:var(--warn);">⚠ ${s.quarantine}</div>`;
+    }
+    function updateCanonComparator() {
+      if (!canonData) return;
+      renderStratumCard(canonData.strata.find((s) => s.id === canonLeft.value), "canon-left-card");
+      renderStratumCard(canonData.strata.find((s) => s.id === canonRight.value), "canon-right-card");
+    }
+    async function loadCanonStrata() {
+      try {
+        const resp = await fetch("./data/canon-strata.json");
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        canonData = await resp.json();
+        canonData.strata.forEach((s, idx) => {
+          canonLeft.add(new Option(s.tradition, s.id, idx === 1, idx === 1));
+          canonRight.add(new Option(s.tradition, s.id, idx === 3, idx === 3));
+        });
+        updateCanonComparator();
+      } catch (err) {
+        document.getElementById("canon-left-card").textContent = `Load ./data/canon-strata.json via GitHub Pages (${err.message}).`;
+      }
+    }
+    canonLeft.addEventListener("change", updateCanonComparator);
+    canonRight.addEventListener("change", updateCanonComparator);
+    loadCanonStrata();
+
+    document.getElementById("btn-pack-canon").addEventListener("click", async () => {
+      if (!canonData) return;
+      const pack = await buildAstrolabeCompatiblePack(
+        "Stratified Scripture & Hermetic Strata (6 Lenses)",
+        "Fource / Comparative Canon & Hermopolis-Heliopolis Map",
+        canonData.strata.map((s) => ({
+          term: s.tradition,
+          source: `${s.era} · ${s.coreTexts}`,
+          teaching: `${s.creationOrLogosMotif} (${s.canonicalBoundary})`,
+          practice_prompt: `Compare this stratum without collapsing historical layers: what unique insight does it offer?`,
+          tmr_cue: s.quarantine
+        }))
+      );
+      latestPackJson = JSON.stringify(pack, null, 2);
+      document.getElementById("pack-json-out").textContent = latestPackJson;
+      document.querySelector('nav.tabs button[data-tab="bridge"]').click();
     });
   </script>
 </body>
