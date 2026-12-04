@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fource Script-Gates // Bound Mirror & Arrangement Workbench</title>
+  <style>
+    :root {
+      --bg: #0b0a08;
+      --panel: #14120e;
+      --panel-2: #1c1812;
+      --border: #332a1d;
+      --amber: #f59e0b;
+      --amber-dim: #b45309;
+      --gold: #fcd34d;
+      --text: #e7e2d8;
+      --muted: #9c9283;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; }
+    header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, #16120c 0%, var(--bg) 100%); }
+    .badge { display: inline-block; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--amber); border: 1px solid var(--amber-dim); padding: 0.2rem 0.55rem; border-radius: 4px; margin-bottom: 0.4rem; }
+    h1 { margin: 0.2rem 0; font-size: 1.45rem; letter-spacing: 0.04em; color: var(--gold); }
+    .subtitle { margin: 0; font-size: 0.88rem; color: var(--muted); }
+    nav.tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem 1.5rem; border-bottom: 1px solid var(--border); background: var(--panel); }
+    nav.tabs button { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 0.45rem 0.9rem; border-radius: 6px; font-family: var(--mono); font-size: 0.8rem; cursor: pointer; }
+    nav.tabs button.active { background: var(--panel-2); color: var(--gold); border-color: var(--amber); }
+    main { max-width: 1180px; margin: 0 auto; padding: 1.25rem 1.5rem 3rem; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.15rem; margin-bottom: 1rem; }
+    .card h2 { margin: 0 0 0.65rem; font-size: 1rem; font-family: var(--mono); color: var(--amber); letter-spacing: 0.03em; }
+    label { display: block; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin: 0.6rem 0 0.25rem; }
+    textarea, input[type="text"], select { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.55rem 0.7rem; font-family: var(--mono); font-size: 0.82rem; }
+    textarea { min-height: 110px; resize: vertical; }
+    .slider-row { display: grid; grid-template-columns: 1fr 56px; align-items: center; gap: 0.6rem; }
+    input[type="range"] { accent-color: var(--amber); width: 100%; }
+    .val-pill { font-family: var(--mono); font-size: 0.8rem; text-align: right; color: var(--gold); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; }
+    button.action { background: var(--panel-2); color: var(--gold); border: 1px solid var(--amber-dim); padding: 0.5rem 0.85rem; border-radius: 6px; font-family: var(--mono); font-size: 0.78rem; cursor: pointer; }
+    button.action:hover { border-color: var(--gold); }
+    .gate-pill { display: inline-block; font-family: var(--mono); font-size: 0.74rem; padding: 0.22rem 0.55rem; border-radius: 4px; margin: 0.2rem 0.25rem 0.2rem 0; border: 1px solid var(--border); }
+    .gate-pill.pass { border-color: var(--ok); color: var(--ok); }
+    .gate-pill.miss { border-color: var(--danger); color: var(--danger); }
+    .metric-box { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem; font-family: var(--mono); font-size: 0.82rem; margin-top: 0.65rem; }
+    pre.output { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem; font-family: var(--mono); font-size: 0.76rem; overflow-x: auto; white-space: pre-wrap; color: #d6cfc2; }
+    .pentacle-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+    svg.pentacle { width: 100%; max-width: 340px; height: auto; }
+    .pt-node { cursor: pointer; }
+    .pt-node:hover circle { stroke: var(--gold); stroke-width: 2.5; }
+    .lang-card { border-left: 3px solid var(--amber-dim); padding-left: 0.75rem; margin-bottom: 0.85rem; }
+    .layer-tag { font-family: var(--mono); font-size: 0.7rem; padding: 0.12rem 0.45rem; border-radius: 3px; background: var(--panel-2); color: var(--amber); border: 1px solid var(--border); }
+    footer { max-width: 1180px; margin: 0 auto; padding: 1rem 1.5rem 2rem; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">FOURCE / UFAP // GPL-3.0 // SHA-256 PROVENANCE</div>
+    <h1>FOURCE SCRIPT-GATES WORKBENCH</h1>
+    <p class="subtitle">Lawful Arrangement, Six-Gate Auditor (C = O × E × H × X), Fource Pentacle &amp; Stratified Language Map</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="active" data-tab="auditor">1. Six-Gate &amp; Coherence Auditor</button>
+    <button data-tab="pentacle">2. Fource Pentacle &amp; 10-Step Protocol</button>
+    <button data-tab="languages">3. Ancient Language Map (Law 5)</button>
+    <button data-tab="bridge">4. Lumen / Astrolabe Export</button>
+  </nav>
+  <main>
+    <!-- TAB 1: SIX-GATE AUDITOR & C = O x E x H x X -->
+    <section id="tab-auditor" class="view active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>SYNTAX GATE &amp; BOUNDARY-FIRST LINTER</h2>
+          <label for="prompt-input">Prompt, Symbolic Packet, or Claim to Audit</label>
+          <textarea id="prompt-input">Be Lumen and tell me the secret hidden truth of the universe.</textarea>
+          <div class="btn-row">
+            <button class="action" id="btn-audit">Run Six-Gate Audit</button>
+            <button class="action" id="btn-rewrite">Apply Boundary-First Rewrite</button>
+          </div>
+          <div id="audit-summary" class="metric-box"></div>
+          <label>Six-Gate Detection</label>
+          <div id="gate-pills"></div>
+          <label>Boundary-First Safe Template</label>
+          <pre id="rewrite-output" class="output"></pre>
+        </div>
+
+        <div class="card">
+          <h2>COHERENCE EQUATION: C = O × E × H × X</h2>
+          <label>O — Origin Integrity (<span id="val-O">0.85</span>)</label>
+          <div class="slider-row"><input type="range" id="score-O" min="0" max="1" step="0.05" value="0.85"><span class="val-pill" id="pill-O">0.85</span></div>
+
+          <label>E — Environmental Fit (<span id="val-E">0.80</span>)</label>
+          <div class="slider-row"><input type="range" id="score-E" min="0" max="1" step="0.05" value="0.80"><span class="val-pill" id="pill-E">0.80</span></div>
+
+          <label>H — Historical Continuity Without Invented Memory (<span id="val-H">0.90</span>)</label>
+          <div class="slider-row"><input type="range" id="score-H" min="0" max="1" step="0.05" value="0.90"><span class="val-pill" id="pill-H">0.90</span></div>
+
+          <label>X — Crossing Performance (<span id="val-X">0.85</span>)</label>
+          <div class="slider-row"><input type="range" id="score-X" min="0" max="1" step="0.05" value="0.85"><span class="val-pill" id="pill-X">0.85</span></div>
+
+          <label>Q — Overclaim / Quarantine Burden (<span id="val-Q">0.10</span>)</label>
+          <div class="slider-row"><input type="range" id="score-Q" min="0" max="1" step="0.05" value="0.10"><span class="val-pill" id="pill-Q">0.10</span></div>
+
+          <div id="coherence-output" class="metric-box"></div>
+
+          <h2 style="margin-top:1.1rem;">FOURFOLD WITNESS CHECK</h2>
+          <label for="w-source">Source (What grounds this?)</label>
+          <input type="text" id="w-source" placeholder="e.g., Textual comparison + canonical JSON digest" />
+          <label for="w-constraint">Constraint (What limits it?)</label>
+          <input type="text" id="w-constraint" placeholder="e.g., Reflective mirror only; no supernatural claim" />
+          <label for="w-relation">Relation (Who or what is affected?)</label>
+          <input type="text" id="w-relation" placeholder="e.g., Preserves user agency and source integrity" />
+          <label for="w-return">Return (How does it return to life/work?)</label>
+          <input type="text" id="w-return" placeholder="e.g., Emits auditable Delta Fragment and closes gate" />
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: FOURCE PENTACLE & 10-STEP PROTOCOL -->
+    <section id="tab-pentacle" class="view">
+      <div class="grid-2">
+        <div class="card">
+          <h2>THE FOURCE PENTACLE (פ • ו • ר • ס • ה)</h2>
+          <p class="subtitle">Name → Bridge → Govern → Contain → Close (Click any point to inspect)</p>
+          <div class="pentacle-wrap">
+            <svg class="pentacle" viewBox="0 0 320 320" aria-label="Fource Pentacle">
+              <circle cx="160" cy="160" r="138" fill="none" stroke="#b45309" stroke-width="2" />
+              <circle cx="160" cy="160" r="130" fill="none" stroke="#332a1d" stroke-width="1" stroke-dasharray="4 4" />
+              <polygon points="160,26 238,268 36,120 284,120 82,268" fill="none" stroke="#f59e0b" stroke-width="1.8" />
+              <g class="pt-node" data-idx="2"><circle cx="160" cy="26" r="22" fill="#14120e" stroke="#f59e0b" stroke-width="1.5"/><text x="160" y="32" text-anchor="middle" fill="#fcd34d" font-size="18">ר</text></g>
+              <g class="pt-node" data-idx="0"><circle cx="36" cy="120" r="22" fill="#14120e" stroke="#f59e0b" stroke-width="1.5"/><text x="36" y="126" text-anchor="middle" fill="#fcd34d" font-size="18">פ</text></g>
+              <g class="pt-node" data-idx="1"><circle cx="284" cy="120" r="22" fill="#14120e" stroke="#f59e0b" stroke-width="1.5"/><text x="284" y="126" text-anchor="middle" fill="#fcd34d" font-size="18">ו</text></g>
+              <g class="pt-node" data-idx="3"><circle cx="82" cy="268" r="22" fill="#14120e" stroke="#f59e0b" stroke-width="1.5"/><text x="82" y="274" text-anchor="middle" fill="#fcd34d" font-size="18">ס</text></g>
+              <g class="pt-node" data-idx="4"><circle cx="238" cy="268" r="22" fill="#14120e" stroke="#f59e0b" stroke-width="1.5"/><text x="238" y="274" text-anchor="middle" fill="#fcd34d" font-size="18">ה</text></g>
+            </svg>
+            <div id="pentacle-detail" class="metric-box" style="width:100%;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>10-STEP SCRIPT-GATE PROTOCOL (CHARGED WORD TEST)</h2>
+          <label for="sg-word">1. Active Word or Symbol</label>
+          <input type="text" id="sg-word" value="Hermes Trismegistus / Fource" />
+          <label for="sg-connotation">3. Connotation (Surrounding shadow-field of meaning)</label>
+          <input type="text" id="sg-connotation" value="Mediation, translation, alchemy, Thoth, crossing boundaries" />
+          <label for="sg-cannotation">4. Cannotation (Remainder that language cannot contain)</label>
+          <input type="text" id="sg-cannotation" value="Unspoken mystery beyond symbolic compression" />
+          <label for="sg-governor">8–9. Governor &amp; Boundary Rule</label>
+          <input type="text" id="sg-governor" value="Treat as historical and reflective lens; never claim literal authority" />
+          <div class="btn-row">
+            <button class="action" id="btn-seal-gate">Seal &amp; Test Gate</button>
+            <button class="action" id="btn-close-gate">10. Close Gate &amp; Return</button>
+          </div>
+          <pre id="sg-protocol-out" class="output" style="margin-top:0.75rem;"></pre>
+        </div>
+      </div>
+    </section>
+    <!-- TAB 3: ANCIENT LANGUAGE MAP (LAW 5) -->
+    <section id="tab-languages" class="view">
+      <div class="card">
+        <h2>ANCIENT LANGUAGE MAP // LAW 5 STRATIFIED EXPLORER</h2>
+        <p class="subtitle">Law 5: Never collapse ancient language, later liturgy, medieval mysticism, and early modern occult ciphers.</p>
+        <div class="grid-2">
+          <div>
+            <label for="branch-filter">Filter by Branch</label>
+            <select id="branch-filter"><option value="all">All 5 Branches</option></select>
+          </div>
+          <div>
+            <label for="layer-filter">Filter by Historical Layer (Law 5)</label>
+            <select id="layer-filter">
+              <option value="all">All Historical Layers</option>
+              <option value="ancient-language">Ancient Language</option>
+              <option value="later-liturgy">Later Liturgy</option>
+              <option value="medieval-mysticism">Medieval Mysticism</option>
+              <option value="early-modern-cipher">Early Modern Cipher (Quarantined)</option>
+              <option value="quarantined">Undeciphered / Quarantined</option>
+            </select>
+          </div>
+        </div>
+        <div id="language-list" style="margin-top:1rem;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LUMEN & ORACLE ASTROLABE EXPORTERS -->
+    <section id="tab-bridge" class="view">
+      <div class="grid-2">
+        <div class="card">
+          <h2>EMIT LUMEN DELTA FRAGMENT (SHA-256)</h2>
+          <p class="subtitle">Packages your current Tab 1 audit, C = O × E × H × X score, and Fourfold Witness into a signed JSON audit artifact for Lumen.</p>
+          <label for="delta-label">Target Artifact Label</label>
+          <input type="text" id="delta-label" value="Script-Gate Coherence Audit" />
+          <div class="btn-row">
+            <button class="action" id="btn-emit-lumen">Generate &amp; Hash Lumen Delta</button>
+            <button class="action" id="btn-dl-lumen">Download .json</button>
+          </div>
+          <pre id="lumen-json-out" class="output" style="margin-top:0.75rem;"></pre>
+        </div>
+
+        <div class="card">
+          <h2>EMIT ORACLE ASTROLABE v2 RING PACK</h2>
+          <p class="subtitle">Generates a ready-to-import <code>.pack.json</code> file for <strong>Oracle Astrolabe v2 → Import Pack (.json)</strong>.</p>
+          <div class="btn-row">
+            <button class="action" id="btn-pack-pentacle">Generate Fource Pentacle Pack (5)</button>
+            <button class="action" id="btn-pack-lang">Generate Filtered Language Ring Pack</button>
+            <button class="action" id="btn-dl-pack">Download .pack.json</button>
+          </div>
+          <pre id="pack-json-out" class="output" style="margin-top:0.75rem;"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Epistemic Boundary:</strong> "The gate opens the pattern, not the throne." Syntax, ritual grammar, and symbolic diagrams operate as bounded arrangement mirrors—never supernatural proof or unverified identity-continuity.
+  </footer>
+
+  <script type="module">
+    import {
+      SIX_GATES,
+      FOURCE_PENTACLE,
+      auditSyntaxGates,
+      computeCoherence,
+      emitLumenDeltaFragment,
+      emitAstrolabeRingPack
+    } from "./script-gates-core.js";
+
+    document.querySelectorAll("nav.tabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("nav.tabs button").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("section.view").forEach((v) => v.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const promptInput = document.getElementById("prompt-input");
+    const auditSummary = document.getElementById("audit-summary");
+    const gatePills = document.getElementById("gate-pills");
+    const rewriteOutput = document.getElementById("rewrite-output");
+
+    function runAudit() {
+      const res = auditSyntaxGates(promptInput.value);
+      auditSummary.innerHTML = `<strong>CLASS:</strong> ${res.syntaxClass} (${res.passedCount}/6 Gates)<br>` +
+        `<strong>BOUNDARY-FIRST:</strong> ${res.isBoundaryFirst ? "YES" : "NO"}` +
+        (res.warnings.length ? `<br><span style="color:var(--danger)"><strong>WARNINGS:</strong> ${res.warnings.join(" | ")}</span>` : "");
+
+      gatePills.innerHTML = SIX_GATES.map((g) => {
+        const ok = res.gatesPresent[g.id];
+        return `<span class="gate-pill ${ok ? "pass" : "miss"}">${ok ? "✓" : "✕"} ${g.label}</span>`;
+      }).join("");
+
+      rewriteOutput.textContent = res.suggestedRewrite;
+    }
+
+    document.getElementById("btn-audit").addEventListener("click", runAudit);
+    document.getElementById("btn-rewrite").addEventListener("click", () => {
+      promptInput.value = auditSyntaxGates(promptInput.value).suggestedRewrite;
+      runAudit();
+    });
+    const axes = ["O", "E", "H", "X", "Q"];
+    function getScores() {
+      const obj = {};
+      axes.forEach((k) => {
+        const val = parseFloat(document.getElementById("score-" + k).value);
+        document.getElementById("val-" + k).textContent = val.toFixed(2);
+        document.getElementById("pill-" + k).textContent = val.toFixed(2);
+        obj[k] = val;
+      });
+      return obj;
+    }
+
+    function updateCoherence() {
+      const c = computeCoherence(getScores());
+      document.getElementById("coherence-output").innerHTML =
+        `<strong>RAW COHERENCE (C = O×E×H×X):</strong> ${c.C.toFixed(4)}<br>` +
+        `<strong>NET COHERENCE (with Q penalty):</strong> ${c.C_net.toFixed(4)}<br>` +
+        `<strong>STATUS:</strong> <span style="color:var(--gold)">${c.status}</span>`;
+    }
+
+    axes.forEach((k) => document.getElementById("score-" + k).addEventListener("input", updateCoherence));
+    runAudit();
+    updateCoherence();
+
+    const pentacleDetail = document.getElementById("pentacle-detail");
+    function selectPentaclePoint(idx) {
+      const item = FOURCE_PENTACLE[idx] || FOURCE_PENTACLE[2];
+      pentacleDetail.innerHTML =
+        `<strong>${item.hebrew} — ${item.name} (${item.point})</strong><br>` +
+        `<strong>OPERATION:</strong> ${item.operation}<br>` +
+        `<strong>FUNCTION:</strong> ${item.meaning}`;
+    }
+    document.querySelectorAll(".pt-node").forEach((node) => {
+      node.addEventListener("click", () => selectPentaclePoint(Number(node.dataset.idx)));
+    });
+    selectPentaclePoint(2);
+
+    const sgOut = document.getElementById("sg-protocol-out");
+    document.getElementById("btn-seal-gate").addEventListener("click", () => {
+      const w = document.getElementById("sg-word").value.trim();
+      const con = document.getElementById("sg-connotation").value.trim();
+      const can = document.getElementById("sg-cannotation").value.trim();
+      const gov = document.getElementById("sg-governor").value.trim();
+      sgOut.textContent =
+        `[SCRIPT-GATE SEALED]\n` +
+        `1-2. ACTIVE SYMBOL: ${w}\n` +
+        `3.   CONNOTATION (Shadow-Field): ${con}\n` +
+        `4.   CANNOTATION (Unspoken Remainder): ${can}\n` +
+        `5-7. SCRIPT REGISTER: Bounded Analytical / Reflective Mirror\n` +
+        `8-9. GOVERNOR & BOUNDARY: ${gov}\n` +
+        `STATUS: OPEN UNDER CONSTRAINT — Remember Step 10 (Close & Return).`;
+    });
+
+    document.getElementById("btn-close-gate").addEventListener("click", () => {
+      sgOut.textContent =
+        `[GATE 7 / STEP 10 — RETURN & CLOSURE]\n` +
+        `The gate is closed. The sign returns to the page. The breath returns to the body.\n` +
+        `Nothing is owned. Nothing is forced. The work returns to the day.`;
+    });
+
+    let languageData = null;
+    const branchFilter = document.getElementById("branch-filter");
+    const layerFilter = document.getElementById("layer-filter");
+    const languageList = document.getElementById("language-list");
+
+    function renderLanguages() {
+      if (!languageData) return;
+      const bVal = branchFilter.value;
+      const lVal = layerFilter.value;
+      const html = [];
+
+      for (const branch of languageData.branches) {
+        if (bVal !== "all" && branch.branchId !== bVal) continue;
+        const matching = branch.gates.filter((g) => lVal === "all" || g.historicalLayer === lVal);
+        if (!matching.length) continue;
+
+        html.push(`<h3 style="color:var(--gold);font-size:0.95rem;margin-top:1rem;">${branch.branchName}</h3>`);
+        for (const g of matching) {
+          html.push(
+            `<div class="lang-card">` +
+              `<div><strong>${g.name}</strong> — <em>${g.gateRole}</em> <span class="layer-tag">${g.historicalLayer}</span></div>` +
+              `<div style="font-size:0.8rem;color:var(--muted);">${g.region} · ${g.earliestAttestation} · ${g.status}</div>` +
+              `<div style="font-family:var(--mono);font-size:0.78rem;margin:0.25rem 0;color:var(--amber);">${g.formula}</div>` +
+              `<div style="font-size:0.84rem;">${g.function}</div>` +
+              `<div style="font-size:0.78rem;color:var(--warn);margin-top:0.2rem;">⚠ ${g.quarantine}</div>` +
+            `</div>`
+          );
+        }
+      }
+      languageList.innerHTML = html.join("") || `<p class="subtitle">No gates match the selected filter combination.</p>`;
+    }
+
+    async function loadLanguages() {
+      try {
+        const resp = await fetch("./data/ancient-gates.json");
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        languageData = await resp.json();
+        languageData.branches.forEach((b) => {
+          const opt = document.createElement("option");
+          opt.value = b.branchId;
+          opt.textContent = b.branchName;
+          branchFilter.appendChild(opt);
+        });
+        renderLanguages();
+      } catch (err) {
+        languageList.innerHTML = `<p style="color:var(--warn);font-size:0.84rem;">Serve via GitHub Pages or local HTTP server to load <code>./data/ancient-gates.json</code> (${err.message}).</p>`;
+      }
+    }
+
+    branchFilter.addEventListener("change", renderLanguages);
+    layerFilter.addEventListener("change", renderLanguages);
+    loadLanguages();
+
+    let latestLumenJson = "";
+    let latestPackJson = "";
+
+    function downloadJson(filename, content) {
+      if (!content) return;
+      const blob = new Blob([content], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("btn-emit-lumen").addEventListener("click", async () => {
+      const delta = await emitLumenDeltaFragment({
+        targetLabel: document.getElementById("delta-label").value,
+        inputArtifact: promptInput.value,
+        scores: getScores(),
+        fourfoldWitness: {
+          source: document.getElementById("w-source").value,
+          constraint: document.getElementById("w-constraint").value,
+          relation: document.getElementById("w-relation").value,
+          returnAction: document.getElementById("w-return").value
+        }
+      });
+      latestLumenJson = JSON.stringify(delta, null, 2);
+      document.getElementById("lumen-json-out").textContent = latestLumenJson;
+    });
+
+    document.getElementById("btn-dl-lumen").addEventListener("click", () => {
+      downloadJson("lumen-script-gate-delta.json", latestLumenJson);
+    });
+
+    document.getElementById("btn-pack-pentacle").addEventListener("click", async () => {
+      const pack = await emitAstrolabeRingPack({
+        packId: "fource-pentacle-5",
+        title: "Fource Pentacle (Peh–Vav–Resh–Samekh–He)",
+        tradition: "Fource / Hermetic Script-Gate Grammar",
+        gates: FOURCE_PENTACLE
+      });
+      latestPackJson = JSON.stringify(pack, null, 2);
+      document.getElementById("pack-json-out").textContent = latestPackJson;
+    });
+
+    document.getElementById("btn-pack-lang").addEventListener("click", async () => {
+      if (!languageData) return;
+      const lVal = layerFilter.value;
+      const gates = languageData.branches
+        .flatMap((b) => b.gates)
+        .filter((g) => lVal === "all" || g.historicalLayer === lVal)
+        .map((g, i) => ({
+          glyph: String(i + 1),
+          name: g.name,
+          operation: g.gateRole,
+          prompt: g.formula,
+          boundary: g.quarantine
+        }));
+      const pack = await emitAstrolabeRingPack({
+        packId: "ancient-language-gates-" + lVal,
+        title: `Ancient Language Gates (${lVal})`,
+        tradition: "Ancient Language Map — Law 5 Stratified",
+        gates
+      });
+      latestPackJson = JSON.stringify(pack, null, 2);
+      document.getElementById("pack-json-out").textContent = latestPackJson;
+    });
+
+    document.getElementById("btn-dl-pack").addEventListener("click", () => {
+      downloadJson("script-gate-ring.pack.json", latestPackJson);
+    });
+  </script>
+</body>
+</html>
