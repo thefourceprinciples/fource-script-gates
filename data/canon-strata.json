@@ -1,0 +1,68 @@
+{
+  "schema": "fource.canon-strata.v1",
+  "title": "Stratified Scripture, Hermetic & Canon Comparator",
+  "license": "GPL-3.0",
+  "principle": "Translate without annexing: place parallel traditions side by side across historical strata without flattening distinct theological communities into one false uniform canon.",
+  "strata": [
+    {
+      "id": "heliopolis-iunu",
+      "tradition": "Heliopolitan Solar Theology (Iunu / Biblical 'On')",
+      "historicalLayer": "ancient-language",
+      "era": "c. 2700–1070 BCE (Old to New Kingdom Egypt)",
+      "coreTexts": "Pyramid Texts, Heliopolitan Ennead Cosmogony; referenced in Genesis 41:45, Jeremiah 43:13, Ezekiel 30:17",
+      "creationOrLogosMotif": "Atum-Ra rises self-created from the primordial waters on the primeval mound (Benben), establishing solar order.",
+      "canonicalBoundary": "Canonical Hebrew scripture mentions On/Beth-shemesh as an external Egyptian priestly center—not as Israelite scripture.",
+      "quarantine": "Do not conflate ancient Egyptian solar priesthood with later Greek Hermeticism."
+    },
+    {
+      "id": "hermopolis-khemenu",
+      "tradition": "Hermopolitan Ogdoad & Thothic Tradition (Khemenu)",
+      "historicalLayer": "ancient-language",
+      "era": "c. 2400–332 BCE (Middle Egypt / El Ashmunein)",
+      "coreTexts": "Coffin Texts, Ogdoad Cosmogony (Nun, Huh, Kuk, Amun), Sacred Archives of Thoth",
+      "creationOrLogosMotif": "Eight primordial deities representing watery abyss, infinity, darkness, and hiddenness bring forth the cosmic egg on the Isle of Flame.",
+      "canonicalBoundary": "Absent from the canonical Bible; shares structural creation-from-abyss imagery with Genesis 1:2 (Tehom).",
+      "quarantine": "Do not confuse Hermopolis Magna with biblical Hierapolis (Colossians 4:13) or Mount Hermon."
+    },
+    {
+      "id": "canonical-hebrew-greek",
+      "tradition": "Biblical Canons (Protestant 66 / Catholic 73 / Orthodox 76–79)",
+      "historicalLayer": "later-liturgy",
+      "era": "c. 10th century BCE – 4th century CE",
+      "coreTexts": "Masoretic Tanakh, Greek Septuagint (LXX), Deuterocanonicals (Tobit, Sirach, Wisdom, Maccabees), New Testament",
+      "creationOrLogosMotif": "Genesis 1 creation by divine speech; John 1 'In the beginning was the Logos' bridging Hebrew wisdom and Greek philosophy.",
+      "canonicalBoundary": "Even within living canons, textual editions diverge (e.g., shorter Hebrew Jeremiah vs. longer Septuagint Jeremiah).",
+      "quarantine": "Respect distinct liturgical boundaries between Jewish, Protestant, Catholic, and Eastern Orthodox canons."
+    },
+    {
+      "id": "geez-enochic-broader",
+      "tradition": "Ethiopian Orthodox Tewahedo Broader Canon (81–84 Books)",
+      "historicalLayer": "later-liturgy",
+      "era": "3rd century BCE (Aramaic roots) – Living Ge'ez Liturgical Tradition",
+      "coreTexts": "1 Enoch (Book of Watchers, Astronomical Book), Jubilees, 1–3 Meqabyan, 4 Baruch, Sinodos",
+      "creationOrLogosMotif": "Heavenly tablets, angelic calendars, cosmic watchers, and scribal transmission through Enoch ('scribe of righteousness').",
+      "canonicalBoundary": "Preserved in full in Ge'ez and held as canonical in Ethiopian/Eritrean Orthodoxy; treated as Pseudepigrapha elsewhere.",
+      "quarantine": "Treat Ge'ez as a living liturgical tradition rather than merely a static 'lost archive.'"
+    },
+    {
+      "id": "hermetica-coptic-apocrypha",
+      "tradition": "Greco-Egyptian Hermetica, Coptic Apocrypha & Nag Hammadi",
+      "historicalLayer": "later-liturgy",
+      "era": "1st – 5th centuries CE (Alexandria, Hermopolis, Upper Egypt)",
+      "coreTexts": "Corpus Hermeticum, Asclepius, Nag Hammadi Codex VI, Gospel of Pseudo-Matthew, Coptic Magical Papyri",
+      "creationOrLogosMotif": "Nous (Divine Mind) and Logos as luminous creative agents; apocryphal Flight into Egypt traditions set at Hermopolis.",
+      "canonicalBoundary": "Non-canonical in mainstream churches, yet vital witnesses to late antique philosophical and devotional cross-pollination.",
+      "quarantine": "Separate philosophical Hermetica (spiritual rebirth dialogues) from non-institutional Coptic crisis/healing papyri."
+    },
+    {
+      "id": "early-modern-occult-ciphers",
+      "tradition": "Renaissance & Early Modern Occult Scripts (Agrippa / Dee)",
+      "historicalLayer": "early-modern-cipher",
+      "era": "1518–1584 CE (Western Europe / England)",
+      "coreTexts": "Trithemius's Polygraphia (Theban), Agrippa's Three Books (Celestial, Malachim, Transitus Fluvii), John Dee's Enochian Journals",
+      "creationOrLogosMotif": "22-letter Hebrew shadow-ciphers and Dee's Watchtower tables used as ritual mirror interfaces.",
+      "canonicalBoundary": "Early modern ritual/cipher artifacts—historically distinct from ancient Near Eastern languages and Ge'ez 1 Enoch.",
+      "quarantine": "STRICT QUARANTINE: Never back-project 16th-century European ciphers into antiquity."
+    }
+  ]
+}
