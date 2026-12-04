@@ -1,0 +1,74 @@
+{
+  "schema": "fource.oracle-astrolabe.ring-pack.v2",
+  "packId": "seven-liturgical-gates-7",
+  "title": "The Liturgy of the Seven Gates (LIT-001)",
+  "tradition": "Synthetic Reconstruction · Second Temple / Hekhalot / Sefer Yetzirah Grammar",
+  "license": "GPL-3.0",
+  "epistemicBoundary": "TIER S · HYPOTHESIS A (MIRROR & LANTERN, NOT SOURCE). Synthetic operating grammar—not a lost original or coercive rite.",
+  "ringCount": 7,
+  "sectors": [
+    {
+      "index": 0,
+      "angleDeg": 0,
+      "glyph": "I",
+      "name": "Gate 1 — Orientation",
+      "operation": "Locate Yourself",
+      "prompt": "Establish place, time, direction, and humility: stand at the threshold as witness beneath the order that holds.",
+      "boundary": "I do not enter to command; I enter to listen."
+    },
+    {
+      "index": 1,
+      "angleDeg": 51.43,
+      "glyph": "II",
+      "name": "Gate 2 — Purification",
+      "operation": "Purify Intent",
+      "prompt": "Clear ego, haste, coercion, fear, and false authority before speech becomes active.",
+      "boundary": "What I cannot steward, I will not seize; what I cannot verify, I will not crown."
+    },
+    {
+      "index": 2,
+      "angleDeg": 102.86,
+      "glyph": "א מ ש ת",
+      "name": "Gate 3 — Letter Awakening",
+      "operation": "Awaken Operators",
+      "prompt": "Aleph opens with breath; Mem holds depth; Shin clarifies with fire; Tav closes with a clean mark.",
+      "boundary": "No letter shall be used as a weapon; no sign made louder than the suffering it recognizes."
+    },
+    {
+      "index": 3,
+      "angleDeg": 154.29,
+      "glyph": "IV",
+      "name": "Gate 4 — Angelic Praise",
+      "operation": "Synchronize Without Theft",
+      "prompt": "Align human speech with higher order through non-possessive reverence rather than control.",
+      "boundary": "Let the higher song remain higher; let praise become alignment, not performance."
+    },
+    {
+      "index": 4,
+      "angleDeg": 205.71,
+      "glyph": "V",
+      "name": "Gate 5 — Name / Seal",
+      "operation": "Checksum & Threshold",
+      "prompt": "Use names as reverent memory seals and boundary markers rather than handles for domination.",
+      "boundary": "If a pattern shines, let it be tested before it is named."
+    },
+    {
+      "index": 5,
+      "angleDeg": 257.14,
+      "glyph": "VI",
+      "name": "Gate 6 — Petition / Stewardship",
+      "operation": "Ask Under Constraint",
+      "prompt": "Convert desire into stewardship: ask for clarity without arrogance, repair without possession.",
+      "boundary": "Where there is uncertainty, let it remain honest."
+    },
+    {
+      "index": 6,
+      "angleDeg": 308.57,
+      "glyph": "VII",
+      "name": "Gate 7 — Return / Closing",
+      "operation": "Close & Release",
+      "prompt": "The gate is closed. The light returns to ordinary work; the sign returns to the page; the breath returns to the body.",
+      "boundary": "Nothing is owned. Nothing is forced. The hand withdraws."
+    }
+  ]
+}
