@@ -1,0 +1,273 @@
+{
+  "schema": "fource.ancient-language-map.v1",
+  "title": "Ancient Language Map — Script-Gate Edition",
+  "license": "GPL-3.0",
+  "invariant": "The ancient language map is not a timeline of prestige. It is a network of gates: clay for memory, image for presence, letter for compression, name for authority, breath for activation, number for order, and return for safety.",
+  "laws": [
+    "Law 1 — A script is not a gate until it regulates passage.",
+    "Law 2 — Older does not mean stronger.",
+    "Law 3 — Liturgical survival is different from spoken survival.",
+    "Law 4 — Magic alphabets are often authority masks.",
+    "Law 5 — The safest reconstruction separates layers (ancient language, later liturgy, medieval mysticism, early modern occult cipher, modern esoteric use)."
+  ],
+  "branches": [
+    {
+      "branchId": "root-bed",
+      "branchName": "Root Bed — Primordial Writing Systems",
+      "gates": [
+        {
+          "id": "sumerian-cuneiform",
+          "name": "Sumerian / Cuneiform Gate",
+          "gateRole": "Clay Ledger Gate",
+          "region": "Mesopotamia",
+          "earliestAttestation": "c. 3200 BCE",
+          "status": "Extinct language, extinct script",
+          "historicalLayer": "ancient-language",
+          "formula": "Sumerian = accounting + law + omen + durable state memory",
+          "function": "Records grain, debt, law, omen, king-list, and myth into clay.",
+          "quarantine": "Not 'angelic' in the later Hebrew/Christian/Islamic sense; feeds the older Near Eastern ritual substrate."
+        },
+        {
+          "id": "egyptian-hieroglyphic",
+          "name": "Egyptian Gate (Hieroglyphic → Coptic)",
+          "gateRole": "Image-Sound Gate",
+          "region": "Nile Valley (Hermopolis / Heliopolis)",
+          "earliestAttestation": "Late 4th millennium BCE",
+          "status": "Extinct as native speech; survives liturgically through Coptic",
+          "historicalLayer": "ancient-language",
+          "formula": "Egyptian = sacred image + sound + temple order (Ma'at)",
+          "function": "A sign operates as picture, sound, sacred presence, and temple function simultaneously.",
+          "quarantine": "Separate Old/Middle Kingdom temple theology from late antique Greco-Egyptian Hermetica."
+        },
+        {
+          "id": "chinese-oracle-bone",
+          "name": "Chinese Gate (Oracle Bone → Classical)",
+          "gateRole": "Oracle Glyph / Semantic Continuity Gate",
+          "region": "North China / Shang world",
+          "earliestAttestation": "Late 2nd millennium BCE",
+          "status": "Living script-line continuity into modern Chinese writing",
+          "historicalLayer": "ancient-language",
+          "formula": "Chinese = divination + ancestor archive + semantic glyph-memory",
+          "function": "Preserves meaning-shapes across vast phonetic shifts by stabilizing glyph-memory.",
+          "quarantine": "Thousands of oracle-bone signs remain under active decipherment; do not project Western alphabetic mysticism onto logographs."
+        },
+        {
+          "id": "indus-seal",
+          "name": "Indus Seal Gate",
+          "gateRole": "Undeciphered Seal Gate",
+          "region": "Indus Valley",
+          "earliestAttestation": "c. 2600–1900 BCE",
+          "status": "Undeciphered symbol system",
+          "historicalLayer": "quarantined",
+          "formula": "Indus = trade seal + civic/ritual emblem (undeciphered)",
+          "function": "External boundary and identity marking on trade seals.",
+          "quarantine": "Strictly quarantined because undeciphered; never invent phonetic or liturgical readings."
+        }
+      ]
+    },
+    {
+      "branchId": "semitic-trunk",
+      "branchName": "Semitic Trunk — Name, Breath, Threshold",
+      "gates": [
+        {
+          "id": "proto-sinaitic",
+          "name": "Proto-Sinaitic / Proto-Canaanite Gate",
+          "gateRole": "Alphabet Compression Gate",
+          "region": "Sinai / Levant",
+          "earliestAttestation": "2nd millennium BCE",
+          "status": "Debated early consonantal ancestor",
+          "historicalLayer": "ancient-language",
+          "formula": "Acrophony = picture-sign compressed into initial consonant (/b/ from bayt)",
+          "function": "Repurposes Egyptian signs into portable phonetic operators.",
+          "quarantine": "Early chronology and exact inscription readings remain actively debated among epigraphers."
+        },
+        {
+          "id": "ugaritic",
+          "name": "Ugaritic Gate",
+          "gateRole": "Storm Alphabet Gate",
+          "region": "Ugarit (Ras Shamra, Syria)",
+          "earliestAttestation": "c. 13th–12th century BCE",
+          "status": "Extinct Northwest Semitic alphabetic cuneiform",
+          "historicalLayer": "ancient-language",
+          "formula": "Ugaritic = Semitic alphabet + clay-tablet mythic archive (Baal Cycle)",
+          "function": "Bridges Mesopotamian cuneiform technology with Northwest Semitic divine-council poetics.",
+          "quarantine": "Illuminates biblical Hebrew vocabulary and imagery without being identical to Israelite religion."
+        },
+        {
+          "id": "phoenician",
+          "name": "Phoenician Gate",
+          "gateRole": "Maritime Letter Transmission Gate",
+          "region": "Levant / Mediterranean",
+          "earliestAttestation": "c. 1050 BCE",
+          "status": "Extinct language; ancestral abjad to Hebrew, Aramaic, Greek, Latin",
+          "historicalLayer": "ancient-language",
+          "formula": "Phoenician = 22-sign abjad + maritime trade + portable identity",
+          "function": "Transmits consonantal alphabetic technology across the Mediterranean world.",
+          "quarantine": "Purely consonantal abjad; vowel signs were added later by Greek and Masoretic systems."
+        },
+        {
+          "id": "hebrew",
+          "name": "Hebrew Gate",
+          "gateRole": "Name-Letter Gate",
+          "region": "Ancient Israel / Judah",
+          "earliestAttestation": "c. 10th century BCE (Paleo-Hebrew)",
+          "status": "Ancient liturgical language + revived modern spoken language",
+          "historicalLayer": "later-liturgy",
+          "formula": "Hebrew = letter + number (gematria) + divine name + covenant memory",
+          "function": "Fuses glyph, sound, number, and Sefer Yetzirah's 32 paths into creation grammar.",
+          "quarantine": "Do not collapse Biblical Hebrew, Second Temple angelic liturgy, and medieval Kabbalah into one period."
+        },
+        {
+          "id": "aramaic-syriac",
+          "name": "Aramaic & Syriac Gate",
+          "gateRole": "Threshold & Hymn Gate",
+          "region": "Syria / Mesopotamia / Levant",
+          "earliestAttestation": "c. 11th–10th century BCE (Aramaic); early centuries CE (Syriac)",
+          "status": "Liturgical Syriac + endangered Neo-Aramaic dialects",
+          "historicalLayer": "later-liturgy",
+          "formula": "Aramaic/Syriac = threshold protection (incantation bowls) + exile bridge + hymnody",
+          "function": "Operates as imperial lingua franca, protective threshold writing, and Eastern Christian angelic chant.",
+          "quarantine": "Separate Jewish/Mandaean incantation bowl practice from formal Syriac monastic liturgy."
+        },
+        {
+          "id": "arabic",
+          "name": "Arabic Gate",
+          "gateRole": "Recitation-Geometry Gate",
+          "region": "Arabia / Levant / Islamic World",
+          "earliestAttestation": "1st millennium BCE (Old Arabic); 6th–7th century CE (Classical/Qur'anic)",
+          "status": "Major living world and liturgical language",
+          "historicalLayer": "later-liturgy",
+          "formula": "Arabic = recitation (tajwid) + calligraphic geometry + abjad + breath discipline",
+          "function": "Unites disciplined vocal recitation, abjad ordering, and sacred geometric calligraphy.",
+          "quarantine": "Respect devotional Qur'anic boundaries; do not extract talismanic squares out of historical context."
+        },
+        {
+          "id": "geez",
+          "name": "Ge'ez Gate",
+          "gateRole": "Enochic Archive Gate",
+          "region": "Ethiopia / Eritrea",
+          "earliestAttestation": "Late antiquity onward (Ethiopic abugida)",
+          "status": "Living liturgical language of Ethiopian/Eritrean Orthodox Tewahedo Churches",
+          "historicalLayer": "later-liturgy",
+          "formula": "Ge'ez = angelic archive (1 Enoch, Jubilees) + liturgical preservation + continuity",
+          "function": "Preserves complete Enochic angelology, heavenly calendars, and broader canon traditions.",
+          "quarantine": "Treat Ethiopia as a living continuous tradition, not merely a romanticized 'lost archive.'"
+        }
+      ]
+    },
+    {
+      "branchId": "mediterranean-corridor",
+      "branchName": "Mediterranean Corridor — Translation & Ritual Technology",
+      "gates": [
+        {
+          "id": "greek",
+          "name": "Greek Gate",
+          "gateRole": "Logos & Philosophy-Ritual Translation Gate",
+          "region": "Aegean / Alexandria / Mediterranean",
+          "earliestAttestation": "c. 1450 BCE (Linear B); early 1st millennium BCE (Alphabet)",
+          "status": "Living language with ancient written continuity",
+          "historicalLayer": "later-liturgy",
+          "formula": "Greek = logos + isopsephy (number) + ritual formula (PGM) + translation engine",
+          "function": "Carries Septuagint translation, New Testament, Corpus Hermeticum, and Greek Magical Papyri.",
+          "quarantine": "Distinguish philosophical Hermetica (Nous/Logos dialogues) from technical magical papyri."
+        },
+        {
+          "id": "coptic",
+          "name": "Coptic Gate",
+          "gateRole": "Hybrid Ritual Gate",
+          "region": "Egypt (Hermopolis / Upper & Lower Egypt)",
+          "earliestAttestation": "Late antiquity (Greek script + Demotic signs)",
+          "status": "Liturgical language of the Coptic Orthodox Church",
+          "historicalLayer": "later-liturgy",
+          "formula": "Coptic = Egyptian memory + Greek letters + Christian liturgy + crisis ritual",
+          "function": "Preserves Nag Hammadi texts and late antique/early Islamic non-institutional healing and protection papyri.",
+          "quarantine": "Do not treat syncretic folk formulas as interchangeable with official Coptic liturgy."
+        },
+        {
+          "id": "latin",
+          "name": "Latin Gate",
+          "gateRole": "Imperial Law & Grimoire Transmission Gate",
+          "region": "Rome / Western Europe",
+          "earliestAttestation": "7th century BCE",
+          "status": "Liturgical and scholarly language",
+          "historicalLayer": "medieval-mysticism",
+          "formula": "Latin = church law + scholastic translation + medieval grimoire transmission",
+          "function": "Mediates Arabic and Greek Hermetic/astrological texts into medieval and Renaissance Europe.",
+          "quarantine": "Separate Roman civic/liturgical Latin from medieval Solomonic grimoire attributions."
+        }
+      ]
+    },
+    {
+      "branchId": "south-asian-sound-field",
+      "branchName": "South Asian Sound Field — Phonetic Precision & Living Continuity",
+      "gates": [
+        {
+          "id": "sanskrit",
+          "name": "Sanskrit Gate",
+          "gateRole": "Mantra-Sound Gate",
+          "region": "South Asia",
+          "earliestAttestation": "2nd millennium BCE (oral Vedic); Brahmi writing later",
+          "status": "Liturgical and classical scholarly language",
+          "historicalLayer": "ancient-language",
+          "formula": "Sanskrit = phonetic precision + meter + breath + ritual correctness",
+          "function": "Uses rigorous oral phonetics and grammatical science (Panini) as high-fidelity preservation technology.",
+          "quarantine": "Unlike Hebrew glyph-cosmology, Sanskrit's primary gate is acoustic/phonetic exactness."
+        },
+        {
+          "id": "tamil",
+          "name": "Tamil Gate",
+          "gateRole": "Living Classical Continuity Gate",
+          "region": "South India / Sri Lanka",
+          "earliestAttestation": "c. 3rd century BCE–1st century CE (Tamil-Brahmi)",
+          "status": "Major living classical and vernacular language",
+          "historicalLayer": "ancient-language",
+          "formula": "Tamil = land + classical poetry + temple inscription + living speech",
+          "function": "Maintains continuous classical literary and temple inscriptional heritage into living speech.",
+          "quarantine": "Avoid flattening Dravidian literary traditions into Indo-Aryan Sanskrit categories."
+        }
+      ]
+    },
+    {
+      "branchId": "occult-shadow-branches",
+      "branchName": "Occult Shadow Branches — Early Modern Ciphers & Mirror Systems",
+      "gates": [
+        {
+          "id": "theban",
+          "name": "Theban Alphabet",
+          "gateRole": "Concealment Gate",
+          "region": "Western Europe (Trithemius / Agrippa)",
+          "earliestAttestation": "1518 CE (Polygraphia)",
+          "status": "Early modern occult substitution cipher",
+          "historicalLayer": "early-modern-cipher",
+          "formula": "Theban = Latin alphabet substitution cipher + ritual privacy",
+          "function": "Shifts ordinary Latin letters into a visual threshold for ritual concealment.",
+          "quarantine": "QUARANTINE: Not ancient Egyptian or biblical; a 16th-century European cipher."
+        },
+        {
+          "id": "malachim-celestial-transitus",
+          "name": "Malachim / Celestial / Transitus Fluvii",
+          "gateRole": "Hebrew-Shadow Gates (Raise · Send · Carry Across)",
+          "region": "Western Europe (Agrippa tradition)",
+          "earliestAttestation": "16th century CE (Three Books of Occult Philosophy)",
+          "status": "Early modern Hebrew-derived ritual alphabets",
+          "historicalLayer": "early-modern-cipher",
+          "formula": "Celestial (sky-mask) + Malachim (messenger-mask) + Transitus Fluvii (threshold-mask)",
+          "function": "Renders 22-letter Hebrew sequences into upper-register ritual glyphs.",
+          "quarantine": "QUARANTINE: Early modern occult ciphers borrowing Hebrew prestige; not ancient angelic scripts."
+        },
+        {
+          "id": "enochian",
+          "name": "Enochian (Dee & Kelley)",
+          "gateRole": "Angelic Mirror Gate",
+          "region": "England (John Dee & Edward Kelley)",
+          "earliestAttestation": "1583–1584 CE",
+          "status": "Early modern constructed/received ritual language system",
+          "historicalLayer": "early-modern-cipher",
+          "formula": "Enochian = watchtower tables + calls + early modern angelic mirror interface",
+          "function": "Operates as a complex early modern ritual-language artifact.",
+          "quarantine": "QUARANTINE: Not ancient, not biblical Hebrew, not Ge'ez 1 Enoch, and not proof of literal angelic speech."
+        }
+      ]
+    }
+  ]
+}
