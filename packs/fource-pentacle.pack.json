@@ -1,0 +1,56 @@
+{
+  "schema": "fource.oracle-astrolabe.ring-pack.v2",
+  "packId": "fource-pentacle-5",
+  "title": "Fource Pentacle (Peh–Vav–Resh–Samekh–He)",
+  "tradition": "Fource / Hermetic Script-Gate Grammar",
+  "license": "GPL-3.0",
+  "epistemicBoundary": "TIER S · HYPOTHESIS A (MIRROR & LANTERN, NOT SOURCE). Reflective arrangement interface only.",
+  "ringCount": 5,
+  "sectors": [
+    {
+      "index": 0,
+      "angleDeg": 0,
+      "glyph": "ר",
+      "name": "Resh (Top Apex)",
+      "operation": "Govern",
+      "prompt": "Head, direction, steering the current with intelligence and rightful relation.",
+      "boundary": "Orient attention without claiming sovereignty over the world."
+    },
+    {
+      "index": 1,
+      "angleDeg": 72,
+      "glyph": "ו",
+      "name": "Vav (Upper Right)",
+      "operation": "Bridge",
+      "prompt": "Hook, linkage, connecting across boundaries without erasing distinction.",
+      "boundary": "Translate without annexing; preserve the gap between sign and reality."
+    },
+    {
+      "index": 2,
+      "angleDeg": 144,
+      "glyph": "ה",
+      "name": "He (Lower Right)",
+      "operation": "Close",
+      "prompt": "Breath, window, exhale, and closure through accountable return.",
+      "boundary": "Close what has been opened; return the breath to ordinary life."
+    },
+    {
+      "index": 3,
+      "angleDeg": 216,
+      "glyph": "ס",
+      "name": "Samekh (Lower Left)",
+      "operation": "Contain",
+      "prompt": "Support, enclosing circle, holding the field inside a lawful boundary.",
+      "boundary": "Seal only what belongs inside the boundary; prevent leakage or obsession."
+    },
+    {
+      "index": 4,
+      "angleDeg": 288,
+      "glyph": "פ",
+      "name": "Peh (Upper Left)",
+      "operation": "Name",
+      "prompt": "Mouth, utterance, naming the force clearly without becoming it.",
+      "boundary": "Do not invoke what you cannot govern, contain, or close."
+    }
+  ]
+}
